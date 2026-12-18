@@ -16,7 +16,7 @@ export default function PlansPage() {
         <div className="container-shell max-w-[920px]">
           <p className="eyebrow">Google One</p>
           <h1 className="display-title mt-5 text-[#1f1f1f]">Choose the Google One plan that's right for you</h1>
-          <p className="mt-7 max-w-[760px] text-[1.15rem] leading-[1.9] text-[#444746]">Compare storage and Google AI plans. Pricing and availability vary by country. Sign in on Google One to see exact local pricing.</p>
+          <p className="mt-7 max-w-[760px] text-[1.2rem] leading-[1.9] text-[#444746]">Compare storage and Google AI plans. Pricing and availability vary by country. Sign in on Google One to see exact local pricing.</p>
         </div>
       </section>
 
@@ -24,10 +24,10 @@ export default function PlansPage() {
         <div className="container-shell grid gap-6 md:grid-cols-3">
           {home.storagePlans.map((p) => (
             <div key={p.name} className="surface-card p-8">
-              <p className="text-[13px] font-medium text-[#5f6368]">Google storage plan</p>
+              <p className="text-[0.9375rem] font-medium text-[#5f6368]">Google storage plan</p>
               <h2 className="mt-3 text-[2rem] font-medium tracking-[-0.02em] text-[#1f1f1f]">{p.name}</h2>
-              <p className="mt-4 text-[1.2rem] font-medium text-[#1f1f1f]">{p.storage}</p>
-              <p className="mt-1 text-[14px] text-[#5f6368]">{p.period}</p>
+              <p className="mt-4 text-[1.25rem] font-medium text-[#1f1f1f]">{p.storage}</p>
+              <p className="mt-1 text-[1rem] text-[#5f6368]">{p.period}</p>
               <Link href={p.href} className="btn-secondary mt-8">{p.cta}</Link>
             </div>
           ))}
@@ -40,13 +40,13 @@ export default function PlansPage() {
           <div className="mt-10 grid gap-6 lg:grid-cols-3">
             {aiPlans.map((plan) => (
               <div key={plan.name} className={`rounded-[32px] border bg-white p-8 ${plan.featured ? "border-[#c2d7ff] shadow-[0_10px_30px_rgba(66,133,244,0.10)]" : "border-[#dde3ea]"}`}>
-                <p className="text-[13px] font-medium text-[#0b57d0]">{plan.badge}</p>
+                <p className="text-[0.9375rem] font-medium text-[#0b57d0]">{plan.badge}</p>
                 <h3 className="mt-3 text-[2rem] font-medium tracking-[-0.02em] text-[#1f1f1f]">{plan.name}</h3>
                 <p className="mt-3 text-[1.25rem] font-medium text-[#1f1f1f]">{plan.storage}</p>
-                <p className="mt-4 text-[15px] leading-7 text-[#444746]">{plan.description}</p>
+                <p className="mt-4 text-[1.0625rem] leading-7 text-[#444746]">{plan.description}</p>
                 <ul className="mt-6 space-y-3">
                   {plan.features.slice(0, 4).map((f) => (
-                    <li key={f} className="flex gap-3 text-[14px] leading-6 text-[#444746]">
+                    <li key={f} className="flex gap-3 text-[1rem] leading-6 text-[#444746]">
                       <Check size={18} className="mt-0.5 shrink-0 text-[#0b57d0]" />
                       <span>{f}</span>
                     </li>
@@ -66,24 +66,24 @@ export default function PlansPage() {
             <table className="min-w-[760px] w-full border-collapse text-left">
               <thead className="bg-[#f8fafd]">
                 <tr>
-                  <th className="p-5 text-[13px] font-medium text-[#5f6368]">Feature</th>
-                  <th className="p-5 text-[13px] font-medium text-[#5f6368]">Storage plans</th>
-                  <th className="p-5 text-[13px] font-medium text-[#5f6368]">AI Plus</th>
-                  <th className="p-5 text-[13px] font-medium text-[#5f6368]">AI Pro</th>
-                  <th className="p-5 text-[13px] font-medium text-[#5f6368]">AI Ultra</th>
+                  <th className="p-5 text-[0.9375rem] font-medium text-[#5f6368]">Feature</th>
+                  <th className="p-5 text-[0.9375rem] font-medium text-[#5f6368]">Storage plans</th>
+                  <th className="p-5 text-[0.9375rem] font-medium text-[#5f6368]">AI Plus</th>
+                  <th className="p-5 text-[0.9375rem] font-medium text-[#5f6368]">AI Pro</th>
+                  <th className="p-5 text-[0.9375rem] font-medium text-[#5f6368]">AI Ultra</th>
                 </tr>
               </thead>
               <tbody>
                 {rows.map((r) => (
                   <tr key={r.feature} className="border-t border-[#e8eaed] align-top">
-                    <td className="p-5 text-[14px] font-medium text-[#1f1f1f]">{r.feature}</td>
-                    {r.values.map((v, i) => <td key={i} className="p-5 text-[14px] leading-7 text-[#444746]">{v}</td>)}
+                    <td className="p-5 text-[1rem] font-medium text-[#1f1f1f]">{r.feature}</td>
+                    {r.values.map((v, i) => <td key={i} className="p-5 text-[1rem] leading-7 text-[#444746]">{v}</td>)}
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-          <p className="mt-6 text-[14px] leading-7 text-[#5f6368]">For full local pricing and availability, see the official Google One plans page.</p>
+          <p className="mt-6 text-[1rem] leading-7 text-[#5f6368]">For full local pricing and availability, see the official Google One plans page.</p>
         </div>
       </section>
     </div>

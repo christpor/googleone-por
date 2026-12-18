@@ -25,17 +25,17 @@ export default async function FaqDetail({ params }: { params: Promise<{ slug: st
   return (
     <div className="bg-white section-pad pt-14 md:pt-20">
       <div className="container-shell max-w-[920px]">
-        <Link href="/faq" className="text-[14px] font-medium text-[#0b57d0] hover:underline">FAQ</Link>
+        <Link href="/faq" className="text-[1rem] font-medium text-[#0b57d0] hover:underline">FAQ</Link>
         <h1 className="mt-6 text-[clamp(2.2rem,5vw,4rem)] leading-[1.08] font-medium tracking-[-0.03em] text-[#1f1f1f]">{page.title}</h1>
-        <p className="mt-6 max-w-[760px] text-[1.15rem] leading-[1.9] text-[#444746]">{page.intro}</p>
+        <p className="mt-6 max-w-[760px] text-[1.2rem] leading-[1.9] text-[#444746]">{page.intro}</p>
         <div className="mt-12 divide-y divide-[#dde3ea] rounded-[28px] border border-[#dde3ea] bg-white px-6 md:px-8">
           {page.items.map((faq) => (
             <details key={faq.q} className="group py-1" open>
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-[1.05rem] font-medium leading-8 text-[#1f1f1f]">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-[1.15rem] font-medium leading-8 text-[#1f1f1f]">
                 <span>{faq.q}</span>
                 <ChevronDown className="mt-1 shrink-0 text-[#5f6368] transition-transform duration-200 group-open:rotate-180" />
               </summary>
-              <p className="max-w-[860px] pb-7 pr-10 text-[15px] leading-7 text-[#444746]">{faq.a}</p>
+              <p className="max-w-[860px] pb-7 pr-10 text-[1.0625rem] leading-7 text-[#444746]">{faq.a}</p>
             </details>
           ))}
         </div>

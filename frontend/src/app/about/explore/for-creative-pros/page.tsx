@@ -15,7 +15,7 @@ export default function CreativeProsPage() {
           <div>
             <p className="eyebrow">Google AI for creative pros</p>
             <h1 className="display-title mt-5 text-[#1f1f1f]">Make your next creative breakthrough</h1>
-            <p className="mt-7 max-w-[620px] text-[1.15rem] leading-[1.9] text-[#444746]">Use Gemini and Google AI tools to generate, refine, and ship your best ideas.</p>
+            <p className="mt-7 max-w-[620px] text-[1.2rem] leading-[1.9] text-[#444746]">Use Gemini and Google AI tools to generate, refine, and ship your best ideas.</p>
             <Link href="https://one.google.com/ai" className="btn-primary mt-9">Get started</Link>
           </div>
           <div className="overflow-hidden rounded-[32px] bg-[#f8fafd]">
@@ -30,7 +30,7 @@ export default function CreativeProsPage() {
             <div key={b.title} className="grid items-center gap-8 rounded-[36px] border border-[#e6ebf2] bg-white p-6 md:p-10 lg:grid-cols-2 lg:gap-12">
               <div className={i % 2 === 1 ? "lg:order-2" : ""}>
                 <h2 className="text-[clamp(2rem,4vw,3.2rem)] leading-[1.1] font-medium tracking-[-0.03em] text-[#1f1f1f]">{b.title}</h2>
-                <p className="mt-5 max-w-[560px] text-[1.05rem] leading-[1.9] text-[#444746]">{b.body}</p>
+                <p className="mt-5 max-w-[560px] text-[1.15rem] leading-[1.9] text-[#444746]">{b.body}</p>
               </div>
               <div className={i % 2 === 1 ? "lg:order-1" : ""}>
                 <div className="overflow-hidden rounded-[28px] bg-[#f8fafd]">

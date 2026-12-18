@@ -15,9 +15,9 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
     <article className="bg-white">
       <section className="section-pad pt-14 md:pt-20 pb-10 md:pb-12">
         <div className="container-shell max-w-[920px]">
-          <Link href="/" className="text-[14px] font-medium text-[#0b57d0] hover:underline">Google One</Link>
+          <Link href="/" className="text-[1rem] font-medium text-[#0b57d0] hover:underline">Google One</Link>
           <h1 className="mt-6 text-[clamp(2.2rem,5vw,4.2rem)] leading-[1.08] font-medium tracking-[-0.03em] text-[#1f1f1f]">{article.title}</h1>
-          <p className="mt-8 max-w-[820px] text-[1.2rem] leading-[1.9] text-[#444746]">{article.intro}</p>
+          <p className="mt-8 max-w-[820px] text-[1.25rem] leading-[1.9] text-[#444746]">{article.intro}</p>
         </div>
         <div className="container-shell mt-10 max-w-[1120px]">
           <div className="overflow-hidden rounded-[32px] bg-[#f8fafd]">
@@ -31,7 +31,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             <div key={s.heading}>
               <h2 className="text-[2rem] leading-[1.2] font-medium tracking-[-0.02em] text-[#1f1f1f]">{s.heading}</h2>
               <div className="mt-5 space-y-5">
-                {s.body.map((p) => <p key={p} className="text-[1.05rem] leading-[1.9] text-[#444746]">{p}</p>)}
+                {s.body.map((p) => <p key={p} className="text-[1.15rem] leading-[1.9] text-[#444746]">{p}</p>)}
               </div>
             </div>
           ))}
