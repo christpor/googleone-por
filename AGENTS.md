@@ -1,17 +1,24 @@
-<!-- BEGIN:nextjs-agent-rules -->
+# AGENTS.md
 
-## This is NOT the Next.js you know
+Read `context/AGENT.md` before editing.
 
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+## Project
+- Repo: `googleone-por` (public). App root: `frontend/` (Next.js + Bun).
+- Purpose: clean UI clone/reference of public Google One EN pages. No auth/billing emulation.
 
-This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+## Commands (run in `frontend/`)
+- `bun install`
+- `bun run dev`
+- `bun run build`
+- `bun run lint`
 
-<!-- END:nextjs-agent-rules -->
+## Rules
+- Keep routes stable; update `context/ROUTE_MAP.md` on route/file changes.
+- No secrets in logs/commits (`.env*`, Vercel env values, tokens).
+- No `git add -A`; never commit `.clone-use/` or node_modules.
+- Vercel deploys follow `vercel-use`: preview -> HTTP check -> promote prod.
 
-<!-- BEGIN:nextjs-agent-upgrade -->
-
-## Next.js upgrade reminders
-
-Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
-
-<!-- END:nextjs-agent-upgrade -->
+## Context
+- Brain: `context/AGENT.md`
+- Route map: `context/ROUTE_MAP.md`
+- Skill routing: `context/SKILL_INDEX.md`
