@@ -12,40 +12,51 @@ const perks = [
 export default function GoogleAiPlansPage() {
   return (
     <div className="bg-white">
-      <section className="section-pad pt-16 md:pt-24">
+      <section className="section-pad pt-14 md:pt-20">
         <div className="container-shell max-w-[980px] text-center">
-          <p className="text-sm font-medium text-[#5f6368]">Google One</p>
-          <h1 className="display-title mt-5">Google AI plans with cloud storage</h1>
-          <p className="mx-auto mt-8 max-w-[760px] text-xl leading-9 text-[#5f6368]">
+          <p className="eyebrow">Google One</p>
+          <h1 className="display-title mt-5 text-[#1f1f1f]">Google AI plans with cloud storage</h1>
+          <p className="mx-auto mt-8 max-w-[760px] text-[1.15rem] leading-[1.9] text-[#444746]">
             Get more access to Gemini, creative tools, and premium benefits, plus storage for Google Photos, Drive, and Gmail.
           </p>
         </div>
       </section>
-      <section className="section-pad bg-[#f8f9fa] pt-10">
+
+      <section className="section-pad bg-[#f8fafd] pt-10">
         <div className="container-shell grid gap-6 lg:grid-cols-3">
           {aiPlans.map((plan) => (
-            <div key={plan.name} className={`rounded-[28px] border bg-white p-8 card-shadow ${plan.featured ? "border-[#a8c7fa]" : "border-[#e3e3e3]"}`}>
-              {plan.badge && <p className="text-sm font-medium text-[#1a73e8]">{plan.badge}</p>}
-              <h2 className="mt-4 text-4xl font-medium tracking-[-0.02em]">{plan.name}</h2>
-              <p className="mt-4 text-lg font-medium">{plan.storage}</p>
-              <p className="mt-4 text-[15px] leading-7 text-[#5f6368]">{plan.description}</p>
-              <Link href={plan.href} className={`mt-7 inline-flex rounded-full px-6 py-3 text-sm font-medium ${plan.featured ? "bg-[#1a73e8] text-white" : "border border-[#747775] text-[#1a73e8]"}`}>{plan.cta}</Link>
-              <ul className="mt-8 space-y-3 border-t border-[#e8eaed] pt-6">
-                {plan.features.map((f) => <li key={f} className="flex gap-3 text-sm leading-6 text-[#444746]"><Check size={18} className="mt-0.5 shrink-0 text-[#1a73e8]" /><span>{f}</span></li>)}
+            <div key={plan.name} className={`rounded-[32px] border bg-white p-8 md:p-9 ${plan.featured ? "border-[#c2d7ff] shadow-[0_10px_30px_rgba(66,133,244,0.10)]" : "border-[#dde3ea]"}`}>
+              {plan.badge && <p className="text-[13px] font-medium text-[#0b57d0]">{plan.badge}</p>}
+              <h2 className="mt-4 text-[2rem] leading-[1.15] font-medium tracking-[-0.02em] text-[#1f1f1f]">{plan.name}</h2>
+              <p className="mt-5 text-[1.6rem] font-medium tracking-[-0.02em] text-[#1f1f1f]">{plan.storage}</p>
+              <p className="mt-4 text-[15px] leading-7 text-[#444746]">{plan.description}</p>
+              <Link href={plan.href} className={plan.featured ? "btn-primary mt-8 w-fit" : "btn-secondary mt-8 w-fit"}>{plan.cta}</Link>
+              <ul className="mt-8 space-y-4 border-t border-[#dde3ea] pt-6">
+                {plan.features.map((f) => (
+                  <li key={f} className="flex gap-3 text-[14px] leading-6 text-[#444746]">
+                    <Check size={18} className="mt-0.5 shrink-0 text-[#0b57d0]" />
+                    <span>{f}</span>
+                  </li>
+                ))}
               </ul>
             </div>
           ))}
         </div>
       </section>
+
       <section className="section-pad">
-        <div className="container-shell space-y-8">
+        <div className="container-shell space-y-8 md:space-y-10">
           {perks.map((p, i) => (
-            <div key={p.title} className={`grid items-center gap-8 rounded-[36px] bg-[#f8f9fa] p-6 md:p-10 lg:grid-cols-2 ${i===1?"lg:[&>*:first-child]:order-2":""}`}>
-              <div className={i===1?"lg:order-2":""}>
-                <h2 className="text-[clamp(2rem,4vw,3.2rem)] font-medium tracking-[-0.03em] leading-[1.08]">{p.title}</h2>
-                <p className="mt-5 text-lg leading-8 text-[#5f6368] max-w-[560px]">{p.body}</p>
+            <div key={p.title} className="grid items-center gap-8 rounded-[36px] border border-[#e6ebf2] bg-[#f8fafd] p-6 md:p-10 lg:grid-cols-2 lg:gap-12">
+              <div className={i === 1 ? "lg:order-2" : ""}>
+                <h2 className="text-[clamp(2rem,4vw,3.2rem)] leading-[1.1] font-medium tracking-[-0.03em] text-[#1f1f1f]">{p.title}</h2>
+                <p className="mt-5 max-w-[560px] text-[1.05rem] leading-[1.9] text-[#444746]">{p.body}</p>
               </div>
-              <div className={i===1?"lg:order-1":""}><Image src={p.image} alt={p.alt} width={1200} height={900} className="w-full h-auto rounded-[28px] bg-white" /></div>
+              <div className={i === 1 ? "lg:order-1" : ""}>
+                <div className="overflow-hidden rounded-[28px] bg-white">
+                  <Image src={p.image} alt={p.alt} width={1200} height={900} className="h-auto w-full" />
+                </div>
+              </div>
             </div>
           ))}
         </div>

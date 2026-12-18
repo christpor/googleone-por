@@ -10,26 +10,33 @@ const blocks = [
 export default function DailyTasksPage() {
   return (
     <div className="bg-white">
-      <section className="section-pad pt-16 md:pt-24">
-        <div className="container-shell grid items-center gap-10 lg:grid-cols-2">
+      <section className="section-pad pt-14 md:pt-20">
+        <div className="container-shell grid items-center gap-10 lg:grid-cols-2 lg:gap-12">
           <div>
-            <p className="text-sm font-medium text-[#5f6368]">Google AI for daily tasks</p>
-            <h1 className="display-title mt-5">Tackle your daily to-do list, faster</h1>
-            <p className="mt-7 text-xl leading-9 text-[#5f6368] max-w-[620px]">Put Gemini to work in every part of your day.</p>
-            <Link href="https://one.google.com/ai" className="mt-9 inline-flex rounded-full bg-[#1a73e8] px-7 py-3.5 text-sm font-medium text-white">Get started</Link>
+            <p className="eyebrow">Google AI for daily tasks</p>
+            <h1 className="display-title mt-5 text-[#1f1f1f]">Tackle your daily to-do list, faster</h1>
+            <p className="mt-7 max-w-[620px] text-[1.15rem] leading-[1.9] text-[#444746]">Put Gemini to work in every part of your day.</p>
+            <Link href="https://one.google.com/ai" className="btn-primary mt-9">Get started</Link>
           </div>
-          <Image src={blocks[0].image} alt={blocks[0].alt} width={1200} height={900} className="w-full h-auto rounded-[32px] bg-[#f8f9fa]" priority />
+          <div className="overflow-hidden rounded-[32px] bg-[#f8fafd]">
+            <Image src={blocks[0].image} alt={blocks[0].alt} width={1200} height={900} className="h-auto w-full" priority />
+          </div>
         </div>
       </section>
-      <section className="section-pad bg-[#f8f9fa]">
-        <div className="container-shell space-y-8">
+
+      <section className="section-pad bg-[#f8fafd]">
+        <div className="container-shell space-y-8 md:space-y-10">
           {blocks.map((b, i) => (
-            <div key={b.title} className={`grid items-center gap-8 rounded-[36px] bg-white p-6 md:p-10 lg:grid-cols-2 ${i%2===1?"lg:[&>*:first-child]:order-2":""}`}>
-              <div className={i%2===1?"lg:order-2":""}>
-                <h2 className="text-[clamp(2rem,4vw,3.2rem)] font-medium tracking-[-0.03em] leading-[1.08]">{b.title}</h2>
-                <p className="mt-5 text-lg leading-8 text-[#5f6368] max-w-[560px]">{b.body}</p>
+            <div key={b.title} className="grid items-center gap-8 rounded-[36px] border border-[#e6ebf2] bg-white p-6 md:p-10 lg:grid-cols-2 lg:gap-12">
+              <div className={i % 2 === 1 ? "lg:order-2" : ""}>
+                <h2 className="text-[clamp(2rem,4vw,3.2rem)] leading-[1.1] font-medium tracking-[-0.03em] text-[#1f1f1f]">{b.title}</h2>
+                <p className="mt-5 max-w-[560px] text-[1.05rem] leading-[1.9] text-[#444746]">{b.body}</p>
               </div>
-              <div className={i%2===1?"lg:order-1":""}><Image src={b.image} alt={b.alt} width={1200} height={900} className="w-full h-auto rounded-[28px] bg-[#f8f9fa]" /></div>
+              <div className={i % 2 === 1 ? "lg:order-1" : ""}>
+                <div className="overflow-hidden rounded-[28px] bg-[#f8fafd]">
+                  <Image src={b.image} alt={b.alt} width={1200} height={900} className="h-auto w-full" />
+                </div>
+              </div>
             </div>
           ))}
         </div>
